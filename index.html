@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurasix Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background: radial-gradient(circle at top, #1a0933, #0d061a);
+color:white;
+overflow-x:hidden;
+transition:background 1s;
+}
+
+header{
+text-align:center;
+padding:60px 20px;
+}
+
+header h1{
+font-family:'Orbitron',sans-serif;
+font-size:48px;
+letter-spacing:3px;
+background: linear-gradient(90deg,#ff00cc,#00f2ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.section{
+padding:60px 20px;
+text-align:center;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background: rgba(255,255,255,0.05);
+padding:30px;
+border-radius:20px;
+margin-top:30px;
+backdrop-filter:blur(10px);
+}
+
+.button{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#ff00cc,#00f2ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+margin-top:20px;
+}
+
+.button:hover{
+transform:scale(1.1);
+}
+
+.chat-container{
+max-width:600px;
+margin:60px auto;
+background: rgba(255,255,255,0.05);
+padding:20px;
+border-radius:20px;
+}
+
+.chat-box{
+height:250px;
+overflow-y:auto;
+text-align:left;
+margin-bottom:10px;
+}
+
+.chat-input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+}
+
+.message{
+margin:8px 0;
+}
+
+.user{color:#00f2ff;}
+.bot{color:#ff00cc;}
+
+footer{
+text-align:center;
+padding:30px;
+opacity:0.6;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AURASIX EXPERIENCE</h1>
+<p>Transformando emoções em experiências reais</p>
+</header>
+
+<div class="section">
+<h2>Quem Somos</h2>
+<div class="card">
+<p>A Aurasix Experience é uma empresa voltada para jovens e adolescentes que cria experiências sensoriais imersivas.</p>
+<p>Localizada no Munhoz Júnior, Osasco, em área estratégica e de fácil acesso.</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Nosso Diferencial</h2>
+<div class="card">
+<p>O Botão Surpresa ativa eventos inesperados dentro da experiência.</p>
+<button class="button" onclick="botaoSurpresa()">Ativar Botão Surpresa</button>
+</div>
+</div>
+
+<div class="section">
+<button class="button" onclick="ativarSom()">Ativar Som Sensorial</button>
+</div>
+
+<div class="chat-container">
+<h3>Tire suas dúvidas com a Aurasix IA</h3>
+<div class="chat-box" id="chatBox"></div>
+<input type="text" id="userInput" class="chat-input" placeholder="Digite sua pergunta..." onkeypress="if(event.key==='Enter')responder()">
+</div>
+
+<footer>
+© 2026 Aurasix Experience
+</footer>
+
+<audio id="somAmbiente" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b8f4d4f2f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function ativarSom(){
+document.getElementById("somAmbiente").play();
+alert("Som sensorial ativado 🌌");
+}
+
+function botaoSurpresa(){
+let efeitos=[
+"✨ As luzes mudam completamente!",
+"🎵 Uma trilha sonora especial começou!",
+"🌈 O ambiente ganhou novas cores!",
+"⚡ Experiência secreta ativada!"
+];
+let escolha=efeitos[Math.floor(Math.random()*efeitos.length)];
+alert(escolha);
+document.body.style.background="linear-gradient(135deg,#ff00cc,#00f2ff,#1a0933)";
+}
+
+const baseConhecimento = {
+empresa: "A Aurasix Experience cria experiências sensoriais imersivas para jovens e adolescentes.",
+localização: "Estamos no bairro Munhoz Júnior, em Osasco, em uma área estratégica.",
+diferencial: "Nosso diferencial é o Botão Surpresa que ativa efeitos inesperados.",
+público: "Nosso público são jovens e adolescentes que buscam algo moderno e interativo.",
+preço: "Os valores variam conforme o tipo de experiência escolhida.",
+contato: "Você pode entrar em contato pelas redes sociais oficiais da Aurasix."
+};
+
+function responder(){
+let input=document.getElementById("userInput").value.toLowerCase();
+let chat=document.getElementById("chatBox");
+
+if(input.trim()==="") return;
+
+chat.innerHTML+=`<div class="message user"><strong>Você:</strong> ${input}</div>`;
+
+let resposta="Ainda não tenho essa informação, mas posso falar sobre a empresa, localização ou diferencial.";
+
+for(let chave in baseConhecimento){
+if(input.includes(chave)){
+resposta=baseConhecimento[chave];
+break;
+}
+}
+
+let botDiv=document.createElement("div");
+botDiv.className="message bot";
+botDiv.innerHTML="<strong>Aurasix IA:</strong> ";
+chat.appendChild(botDiv);
+
+let i=0;
+function digitar(){
+if(i<resposta.length){
+botDiv.innerHTML+=resposta.charAt(i);
+i++;
+setTimeout(digitar,30);
+}else{
+chat.scrollTop=chat.scrollHeight;
+}
+}
+digitar();
+
+document.getElementById("userInput").value="";
+}
+
+</script>
+
+</body>
+</html>
